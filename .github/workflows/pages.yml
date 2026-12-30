@@ -5,6 +5,10 @@ on:
     branches: [main]
     paths:
       - 'docs/**'
+      - 'plugins/aso-studio/**'
+      - 'directory/claude/**'
+      - 'LICENSE'
+      - 'tools/marketplace.py'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 
@@ -30,6 +34,13 @@ jobs:
           test -s docs/index.html
           test -s docs/media/screens.svg
           node --check docs/media/replay.js
+      - name: Build validated plugin packages and checksums
+        run: |
+          python3 -B -m unittest discover -s tests -p 'test_marketplace.py' -v
+          python3 -B tools/marketplace.py --out docs/packages
+          cd docs/packages
+          sha256sum *.zip > SHA256SUMS
+          sha256sum --check SHA256SUMS
       - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
         with:
           path: docs
