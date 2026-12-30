@@ -1,0 +1,62 @@
+<!doctype html><html lang="en"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}body{margin:0;padding:0;background:#111216;color:#f9f8f3;font-family:Inter,Arial,sans-serif;font-weight:600;font-size:3.8vw;letter-spacing:-.035em;font-feature-settings:"tnum" 1}html,body{height:100%;overflow:hidden}
+:root{--g:#daff4c;--p:#ad9cfe;--orange:#ff8d5b;--card:#202126;--muted:#a9acb6}
+main{padding:8vh 5.8vw 0;height:89vh;overflow:hidden}
+header,footer,.row,.split,.button,.tag,.mark{display:flex;align-items:center}header,.split{justify-content:space-between}
+header{margin-bottom:3.1vh} .mark{font-size:5.65vw;font-weight:850;letter-spacing:-.07em;gap:1.8vw;font-style:italic}.mark svg{width:7.6vw}
+small,.tag,.kicker{font:700 2.85vw "Inter";letter-spacing:.09em;text-transform:uppercase}small{color:var(--muted);font-size:2.8vw}
+.tag{border-radius:9vw;padding:2vw 3.5vw;background:#23242a;gap:1.5vw;color:var(--g)}
+h1,h2,h3,p{margin:0}h1{font-size:10.5vw;font-weight:750;letter-spacing:-.072em;line-height:1.06}h2{font-size:5.3vw;letter-spacing:-.045em}h3{font-size:4.25vw}p{color:#a5a7b1;margin-top:1vw;font-size:3.45vw;font-weight:500}
+button{font:inherit;letter-spacing:inherit;color:inherit;border:0;cursor:pointer;background:none;padding:0}button:active{transform:scale(.96)}
+footer{position:fixed;bottom:0;left:0;width:100%;height:11vh;border-top:1px solid #292930;justify-content:space-evenly;padding:1vh 0 2.7vh;background:#111216}
+footer button{display:grid;justify-items:center;gap:1vw;color:#9295a1;font-size:2.8vw;min-width:19vw}footer svg{width:5.9vw;height:5.9vw}.selected{color:var(--g)}
+.card{overflow:hidden;position:relative;border-radius:5.7vw;padding:4.9vw;background:var(--card);margin-top:1.2vh}.lite{color:#111216;background:var(--g)}.lite p{color:#31351f}
+.button{width:100%;border-radius:4.3vw;background:var(--g);color:#151618;font-weight:750;font-size:4.6vw;justify-content:center;height:7.3vh;gap:2.4vw}.button svg{width:5.4vw;height:5.4vw}
+.hero{height:30vh;display:flex;flex-direction:column;justify-content:space-between;padding:5.7vw;margin-top:2.3vh}
+.orbit{position:absolute;inset:0;overflow:hidden;pointer-events:none}.orbit i{width:80vw;height:37vw;position:absolute;top:-2vw;right:-42vw;border:solid 1.3vw currentColor;transform:rotate(-48deg);border-radius:100%}
+.hero h2{font-size:8.4vw;font-weight:770;letter-spacing:-.064em}.hero .button{position:relative;background:#141519;color:white;height:6.6vh;font-size:4.1vw;border-radius:3.5vw}
+.label{margin:2.25vh 0 1.4vh}.chip{border-radius:3.3vw;background:#363343;display:grid;place-items:center;width:11vw;height:11vw;flex-shrink:0}.chip svg{width:5.6vw}
+.row{gap:3.4vw}.right{margin-left:auto;display:flex;align-items:center}.right svg{width:4.8vw}
+.round{width:10vw;height:10vw;background:#33343c;border-radius:3.3vw;font-size:5.6vw;display:grid;place-items:center}.digits{font-size:8.8vw;letter-spacing:-.07em;font-weight:730;line-height:1.45}.bar{display:flex;gap:1vw;margin:2vh 0 2vh}.bar i{height:2.4vw;border-radius:4vw;background:var(--g);flex:2}.bar i:nth-child(2n){background:var(--p);flex:1}
+.timer{position:relative;display:grid;place-items:center;width:min(88vw,43vh);margin:1.9vh auto 1vh;aspect-ratio:1}.timer svg{width:100%;position:absolute;inset:0}.time{font-size:18.4vw;letter-spacing:-.088em;font-weight:730;line-height:1;margin-left:-1.2vw}.center{text-align:center}
+.graph{display:flex;justify-content:space-between;align-items:end;gap:2.2vw;height:21vh;margin:1vh 0 .6vh}
+.graph div{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:1.1vh;height:100%}
+.graph i{width:100%;border-radius:2.3vw;background:var(--p)}.graph small{font-size:2.65vw}.g{color:var(--g)}.stats b{font-size:7.4vw;display:block;letter-spacing:-.08em}.stats small{font-size:2.5vw}.stats{padding:2.1vh 0 .3vh}
+@media(max-aspect-ratio: 1/2){.card{margin-top:1.6vh}}@media(min-aspect-ratio: 1/2){main{padding-top:4.5vh}.card{padding:3.6vw}.hero{padding:4.4vw}.label{margin-top:2vh}header{margin-bottom:2.3vh}.time{font-size:16vw}}
+</style>
+<main></main><footer></footer><script>
+const $=q=>document.querySelector(q);
+const logo='<svg viewBox="0 0 32 26" fill="currentColor"><path d="M0 25 10 1h8L8 25zm12 0L22 1h10L22 25z"/></svg>';
+const paths={Home:"M3 10 12 3l9 7v11h-6v-7H9v7H3Z",Build:"M4 5h16M4 12h16M4 19h16 M8 3v4M15 10v4M10 17v4",Timer:"M9 2h6m-3 0v3m8 9a8 8 0 1 1-16 0 8 8 0 0 1 16 0Zm-8 0 3-4m4-3 2-2",Stats:"M4 20V10m8 10V3m8 17V7",Arrow:"M9 5l7 7-7 7",Play:"M6 3v18l14-9Z",Skip:"M4 4v16l11-8ZM19 4v16",Pause:"M8 5v14m8-14v14",Done:"M3 13l6 6L21 5",Save:"M6 3h12v18l-6-4-6 4Z",Bolt:"M14 2 4 14h7l-1 8L20 10h-7Z"}
+function icon(s,c="currentColor"){return '<svg viewBox="0 0 24 24" fill="'+(s=='Play'?c:'none')+'" stroke="'+c+'" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[s]+'"/></svg>'}
+let cfg=[40,20,8], workout="Tempo set", state="Home", active=false,phase=0,elapsed=0,last=0,log=[18,26,0,34,22,0,12], saved=false, actual=0;
+const time=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')
+const action=(label,fn,i)=>'<button class="button" onclick="'+fn+'">'+icon(i)+label+'</button>';
+const title=t=>'<div class="split"><h1>'+t+'</h1></div>';
+const row=(a,b,i,col,fn="")=>'<div class="row card" onclick="'+fn+'"><div class="chip" style="color:'+col+';background:color-mix(in srgb,'+col+' 13%,#18191e)">'+icon(i)+'</div><div><h3>'+a+'</h3><p>'+b+'</p></div><div class="right">'+(fn?icon("Arrow"):'')+'</div></div>'
+function preset(i){cfg=i?[20,10,8]:[40,20,8];workout=i?'Quick HIIT':'Tempo set';phase=elapsed=actual=0;active=false;render("Build")}
+function edit(i,j){cfg[i]=Math.max(1,Math.min(i==2?30:599,cfg[i]+j));phase=elapsed=actual=0;active=saved=false;render("Build")}
+function play(){active=!active;last=performance.now();render("Timer")}
+function next(){actual+=Math.min(cfg[phase%2], elapsed);phase++;elapsed=0;last=performance.now();if(phase>=2*cfg[2]){log[6]+=Math.floor(actual/60);actual=0;active=false;phase=0;render('Stats')}else render("Timer")}
+function save(){saved=true;render('Home')}
+function paint(){
+ if(state!='Timer')return;
+ const n=cfg[phase%2];if(active){let t=performance.now();elapsed+=(t-last)/1000;last=t;if(elapsed>=n){next();return}}
+ $('.time').textContent=time(Math.ceil(n-elapsed));$('#arc').style.strokeDashoffset=String(100*elapsed/n)
+}
+function render(s){
+ if(state=='Timer'&&s!='Timer')active=false;
+ state=s; let rest=phase%2, col=rest?'var(--p)':'var(--g)';
+ let ui='<header><div class="mark"><span class="g">'+logo+'</span>Repdeck</div><div class="tag">'+({Home:"My timers",Build:"Editor",Timer:(active?"Running":"Ready"),Stats:"7 days"}[s])+'</div></header>';
+ let duration=time((cfg[0]+cfg[1])*cfg[2]);
+ if(s=='Home')ui+=title("Your timers")+'<div class="card hero lite"><div class="orbit">'+Array.from({length:10},(_,i)=>'<i style="top:'+(-4+i*2.6)+'vw"></i>').join('')+'</div><div class="kicker">'+(saved?'Saved timer':'Last used')+'</div><div><h2>'+workout+'</h2><p>'+cfg[2]+' rounds &nbsp; / &nbsp; '+duration+'</p></div>'+action('Start timer','play()','Play')+'</div><h2 class="label">Presets</h2>'+row("Quick HIIT","20s work   /   10s rest   /   8 rounds","Bolt","var(--orange)","preset(1)")+row("Tempo set","40s work   /   20s rest   /   8 rounds","Timer","var(--p)","preset(0)");
+ if(s=='Build')ui+=title('Build a timer')+'<div style="height:1.4vh"></div>'+['Work','Rest','Rounds'].map((v,i)=>'<div class="card"><div class="kicker" style="color:'+['var(--g)','var(--p)','var(--orange)'][i]+'">'+v+'</div><div class="split"><div class="digits">'+(i==2?cfg[i]:time(cfg[i]))+'</div><div class="row"><button id="m'+i+'" class="round" onclick="edit('+i+',-'+(i==2?1:5)+')">−</button><button id="p'+i+'" class="round" onclick="edit('+i+','+(i==2?1:5)+')">+</button></div></div></div>').join('')+'<div class="split label"><h2>Total time</h2><h2>'+duration+'</h2></div><div class="bar">'+Array.from({length:2*cfg[2]},()=>'<i></i>').join('')+'</div>'+action("Save timer","save()","Save");
+ if(s=='Timer')ui+='<div class="center"><h2>'+workout+'</h2><p>Round '+(1+Math.floor(phase/2))+' of '+cfg[2]+'</p></div><div class="timer"><svg viewBox="0 0 300 300"><circle r="136" cy="150" cx="150" stroke="#292a30" stroke-width="21" fill="none"/><circle id="arc" r="136" cy="150" cx="150" transform="rotate(-90 150 150)" pathLength="100" stroke="'+col+'" stroke-linecap="round" stroke-dasharray="100" stroke-width="21" fill="none"/><circle r="115" cy="150" cx="150" pathLength="180" stroke="#5f626e" stroke-dasharray=".5 2.5" stroke-width="6" fill="none"/></svg><div class="center"><div class="kicker" style="color:'+col+';font-size:4vw;margin:0 0 1.5vh">'+(rest?'Rest':'Work')+'</div><div class="time"></div></div></div><div class="split card"><p style="margin:0">Up next</p><h3>'+(rest?'Work':'Rest')+' &nbsp; '+time(cfg[1-rest])+'</h3></div><div class="row" style="margin-top:2vh">'+action(active?'Pause':'Resume','play()',active?'Pause':'Play')+'<button id="next" class="button" style="width:27%;color:white;background:#303137" onclick="next()">'+icon('Skip')+'</button></div>';
+ if(s=='Stats')ui+=title("Your week")+'<div class="split stats"><div><b class="g">'+log.reduce((a,b)=>a+b)+'</b><small>Minutes</small></div><div><b>'+log.filter(x=>x).length+'</b><small>Active days</small></div><div><b>'+Math.max(...log)+'</b><small>Peak min</small></div></div><div class="card"><div class="split"><h2>Daily minutes</h2><small>Mon – Sun</small></div><div class="graph">'+log.map((v,i)=>'<div><small style="color:white">'+(v||'')+'</small><i style="height:'+Math.max(3,75*v/Math.max(...log))+'%;background:'+(i==6?'var(--g)':v?'var(--p)':'#3e404a')+'"></i><small>'+'MTWTFSS'[i]+'</small></div>').join('')+'</div></div><h2 class="label">Sessions</h2>'+row('Tempo set','Today   /   8 min','Done','var(--g)')+row('Quick HIIT','Today   /   4 min','Done','var(--orange)');
+ $('main').innerHTML=ui;
+ $('footer').innerHTML=['Home','Build','Timer','Stats'].map(a=>'<button id="'+a+'" class="'+(s==a?'selected':'')+'" onclick="render(\''+a+'\')">'+icon(a)+a+'</button>').join('');
+ paint();if(tween)$('main').animate([{opacity:.1,transform:'translateY(7px)'},{opacity:1,transform:'translateY(0)'}],{duration:180,easing:'ease-out'});
+}
+let tween=false;render('Home');function tick(){paint();requestAnimationFrame(tick)}tick()
+</script></html>
