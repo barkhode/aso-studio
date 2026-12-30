@@ -1,0 +1,20 @@
+{
+  "brand": "Repdeck",
+  "locale": "en-US",
+  "build": "Repdeck browser 1.0",
+  "first_release": true,
+  "apple": {
+    "name": "Repdeck: Interval Timer",
+    "subtitle": "Set work, rest and rounds",
+    "keywords": "hiit,training,workout,exercise,countdown,circuit,recovery",
+    "description": "Set your work and rest times, pick a round count, then start the clock.\n\nStart with Quick HIIT or Tempo set. Adjust the intervals for this session. The clock changes color between work and rest and shows the next interval. Pause, resume or skip ahead when you need to.\n\nCheck the weekly view for daily minutes and sessions.",
+    "primary_category": "Health & Fitness",
+    "promotional_text": "Choose a preset, set the pace and follow the countdown from work to recovery."
+  },
+  "play": {
+    "title": "Repdeck: Interval Timer",
+    "short_description": "Build HIIT rounds, switch between work and rest, and track weekly minutes.",
+    "full_description": "Create a workout timer with separate work and rest periods. Choose a preset or adjust the round count and interval lengths. Pause, resume or skip during your session. Review daily minutes and recent sessions in your weekly view.",
+    "category": "Health & Fitness"
+  }
+}
