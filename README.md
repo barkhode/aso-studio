@@ -6,6 +6,7 @@
   <strong>One workflow for Apple App Store and Google Play listings.</strong>
 </p>
 <p align="center">
+  <a href="https://skills.sh/barkhode/aso-studio/aso-studio">Skills.sh</a> &nbsp; · &nbsp;
   <a href="#quickstart">Quickstart</a> &nbsp; · &nbsp;
   <a href="#see-the-output">Example gallery</a> &nbsp; · &nbsp;
   <a href="#run-on-your-app">Your first audit</a> &nbsp; · &nbsp;
@@ -18,6 +19,43 @@ ASO Studio turns a mobile project and real screen captures into a store listing 
 **Python 3.10+** &nbsp; / &nbsp; **macOS and Linux** &nbsp; / &nbsp; **No store credentials needed**
 
 ## Quickstart
+
+Choose **one** install path. The skill works from pasted briefs. For source analysis and rendering, the agent can use the included Python tools in an authorized environment.
+
+### Install in a project
+
+Run this from your app folder with a current Node.js installation. Select the agents you use. For a preview of available skills, add `--list`.
+
+```bash
+npx skills add barkhode/aso-studio --skill aso-studio -a claude-code codex
+```
+
+In a new session use `/aso-studio` in Claude Code or `$aso-studio` in Codex. [Read the skill](plugins/aso-studio/skills/aso-studio/SKILL.md) and [privacy notice](PRIVACY.md).
+
+### Install as a plugin
+
+These commands install directly from the **barKHODE GitHub repository**. They work independently of the public directory review process.
+
+**Claude Code** · In version 2.1.275 or newer, use the one-step install below. The plugin command is `/aso-studio:aso-studio`.
+
+```text
+/plugin install aso-studio --marketplace barkhode/aso-studio
+```
+
+**Codex CLI** · Add the repository as a plugin source and install ASO Studio.
+
+```bash
+codex plugin marketplace add barkhode/aso-studio
+codex plugin add aso-studio@barkhode
+```
+
+The portable package uses supplied market data and cleared screenshots or recordings. It has no device control or live catalog lookup. The full CLI below also supports optional capture on test devices, an explicit Apple public lookup, and a reproducible demo.
+
+**Review the packages** · [Claude Code ZIP](https://barkhode.github.io/aso-studio/packages/aso-studio-claude-1.0.1.zip) · [OpenAI ZIP](https://barkhode.github.io/aso-studio/packages/aso-studio-openai-1.0.1.zip) · [SHA-256 checksums](https://barkhode.github.io/aso-studio/packages/SHA256SUMS)
+
+The [Claude directory edition](directory/claude) works in conversation only. It prepares copy, evidence checks, storyboards and measurement plans. Choose a direct install above if you need the Python helpers. Directory publication is subject to each platform’s review.
+
+### Standalone Python and personal installation
 
 Clone the project and check the tools on your machine.
 
@@ -118,6 +156,10 @@ JSON
 Use a trusted local client. Requests run with your file permissions and can interact with prepared test devices. There is no public server or store publishing command. Research uses supplied data unless you explicitly request a public Apple catalog lookup. Live search-volume and ranking data require an external source.
 
 ## Development
+
+The package in [plugins/aso-studio](plugins/aso-studio) is self-contained. Edit source modules, templates and field guides at the repo root. Refresh the bundled offline copies with `python3 tools/marketplace.py --sync`. Edit the skill text and manifests directly. The tests verify resource integrity and installation into a clean folder.
+
+To build separate Claude and OpenAI test archives, run `python3 tools/marketplace.py --out dist/review-01` with a fresh destination. Check Claude's directory requirements separately with `python3 tools/marketplace.py --check-directory` and `claude plugin validate directory/claude --profile directory --strict`. Provider review and verified publisher access are separate steps.
 
 Run the offline regression suite from the project root. Enable the optional render test once the media dependencies are installed.
 
