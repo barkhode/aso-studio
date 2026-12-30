@@ -12,6 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PLUGIN = ROOT / "plugins/aso-studio"
+DIRECTORY = ROOT / "directory/claude"
 SKILL = PLUGIN / "skills/aso-studio"
 LAYOUT = ("scripts", "references", "assets")
 
@@ -106,7 +107,30 @@ def sync(write):
     print(f"Verified {len(expected)} offline resources.")
 
 
+def verify_claude_directory(require_license):
+    """The community directory accepts the conversation-only edition."""
+    files = {p.relative_to(DIRECTORY).as_posix() for p in DIRECTORY.rglob("*") if p.is_file()}
+    expected = {".claude-plugin/plugin.json", "README.md", "skills/aso-studio/SKILL.md", "assets/icon.svg"}
+    if files - {"LICENSE"} != expected:
+        raise ValueError("Check Claude directory contents")
+    for path in DIRECTORY.rglob("*"):
+        if path.is_symlink() or (path.is_file() and path.stat().st_size > 256 * 1024):
+            raise ValueError(path)
+    manifest = json.loads((DIRECTORY / ".claude-plugin/plugin.json").read_text())
+    if manifest["name"] != "aso-studio-by-barkhode" or manifest["author"]["name"] != "barKHODE":
+        raise ValueError("Check Claude directory publisher")
+    if len((DIRECTORY / "README.md").read_text().split()) < 40:
+        raise ValueError("Directory description is too short")
+    if not (DIRECTORY / "skills/aso-studio/SKILL.md").read_text().startswith("---\nname: aso-studio\ndescription: "):
+        raise ValueError("Check Claude directory skill")
+    if not (manifest.get("license") or (DIRECTORY / "LICENSE").is_file() or (ROOT / "LICENSE").is_file()):
+        if require_license:
+            raise ValueError("Set a license before Claude directory submission")
+        print("License pending. Archives are for testing only.", file=sys.stderr)
+
+
 def verify(directory):
+    verify_claude_directory(directory)
     for file in PLUGIN.rglob("*"):
         if file.is_symlink() or (file.is_file() and (file.stat().st_size >= 256 * 1024 or
                 file.suffix not in {".md", ".svg", ".py", ".json"} and file.name != "LICENSE")):
@@ -127,10 +151,6 @@ def verify(directory):
     for data in (claude, codex):
         if data["name"] != "aso-studio" or data["author"]["name"] != "barKHODE":
             raise ValueError("Publisher or plugin mismatch")
-    if not (PLUGIN / "LICENSE").exists() and not claude.get("license"):
-        if directory:
-            raise ValueError("Set a plugin license before Claude directory submission")
-        print("Claude directory license not set. Use the Claude ZIP only for testing.", file=sys.stderr)
     if codex["version"] != claude["version"]:
         raise ValueError("Version mismatch")
     ui = codex["interface"]
@@ -148,14 +168,18 @@ def archive(folder, version):
     folder.mkdir(parents=True, exist_ok=False)
     for host, skip in (("claude", ".codex-plugin"), ("openai", ".claude-plugin")):
         target = folder / f"aso-studio-{host}-{version}.zip"
-        with zipfile.ZipFile(target, "x", compression=zipfile.ZIP_DEFLATED) as package:
-            for file in sorted(PLUGIN.rglob("*")):
-                relative = file.relative_to(PLUGIN)
+        with zipfile.ZipFile(target, "x", compression=zipfile.ZIP_STORED) as package:
+            files = {file.relative_to(PLUGIN): file for file in PLUGIN.rglob("*")}
+            if (ROOT / "LICENSE").is_file():
+                files.setdefault(Path("LICENSE"), ROOT / "LICENSE")
+            for relative, file in sorted(files.items()):
+                if file.is_symlink():
+                    raise ValueError(file)
                 if not file.is_file() or skip in relative.parts:
                     continue
                 item = zipfile.ZipInfo(relative.as_posix(), date_time=(2026, 1, 1, 0, 0, 0))
                 item.external_attr = 0o100644 << 16
-                package.writestr(item, file.read_bytes(), compress_type=zipfile.ZIP_DEFLATED)
+                package.writestr(item, file.read_bytes(), compress_type=zipfile.ZIP_STORED)
         with zipfile.ZipFile(target) as package:
             if package.testzip() or "skills/aso-studio/SKILL.md" not in package.namelist():
                 raise ValueError("Invalid archive")
