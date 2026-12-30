@@ -1,0 +1,44 @@
+# Local environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.coverage
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.DS_Store
+.idea/
+.vscode/
+
+# Local configuration, signing materials and owner exports
+.env
+.env.*
+*.p8
+*.pem
+*.p12
+*.mobileprovision
+*.keystore
+*.jks
+*.key
+*.sqlite*
+*.log
+
+# Generated projects, captures and private release work
+/timer-demo*/
+/store-brief*/
+/store-review*/
+/copy-check*/
+/artifacts/
+/dist/
+/build/
+/work/
+/output/
+/exports/
+/captures/
+/recordings/
+scan.json
+*.mp4
+*.mov
+*.m4v
