@@ -1,0 +1,19 @@
+{
+  "name": "aso-studio",
+  "version": "1.0.0",
+  "description": "Prepare Apple App Store and Google Play copy, screenshots and preview videos from a mobile app brief, selected source files and approved screen captures.",
+  "author": {
+    "name": "barKHODE",
+    "url": "https://github.com/barkhode"
+  },
+  "homepage": "https://barkhode.github.io/aso-studio/",
+  "repository": "https://github.com/barkhode/aso-studio",
+  "keywords": [
+    "aso",
+    "app-store-optimization",
+    "google-play",
+    "ios",
+    "android",
+    "screenshots"
+  ]
+}
