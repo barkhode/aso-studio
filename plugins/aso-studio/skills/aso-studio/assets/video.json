@@ -1,0 +1,9 @@
+{
+  "platform":"apple","device":"iphone","locale":"en-US","build":"demo-1",
+  "source_kind":"demo","poster":3,
+  "clips":[
+    {"file":"flow.mp4","start":1,"duration":5,"caption":"See today’s schedule"},
+    {"file":"flow.mp4","start":7,"duration":7,"caption":"Move a task","position":"top"},
+    {"file":"flow.mp4","start":15,"duration":6,"caption":"Check your new plan"}
+  ]
+}
