@@ -1,0 +1,13 @@
+{
+  "platform":"apple","device":"iphone","locale":"en-US","build":"demo-1",
+  "source_kind":"demo","palette":"tide","font":"Inter","ribbon":true,
+  "shots":[
+    {"file":"today.png","headline":"See your\nwhole day","emphasis":"whole day","alt":"Today view with a timed list of tasks.","layout":"top"},
+    {"file":"move.png","headline":"Move a task\nin seconds","emphasis":"Move a task","alt":"The task editor shows a selected time.","layout":"bottom","fit":true},
+    {"file":"calendar.png","headline":"Spot an\nopen hour","emphasis":"open hour","alt":"A gap appears between two calendar events.","layout":"tilt"}
+  ],
+  "art":{
+    "header":{"file":"wordmark.png"},
+    "search":{"file":"today.png","crop":[100,480,1090,550]}
+  }
+}
