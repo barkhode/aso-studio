@@ -1,0 +1,14 @@
+{
+  "brand":null,"app_id":null,"store_ids":{},"release":null,"build":null,
+  "storefronts":[],"locales":[],"supported_devices":[],"orientation":null,
+  "audience":null,"trigger":null,"main_task":null,"verified_outcome":null,
+  "monetization":null,"access_limits":[],"competitors":[],"source_exports":[],
+  "public_urls":{"privacy":null,"support":null,"marketing":null,"deletion":null},
+  "assets":{"icon":null,"licensed_art":[],"font":null,"colors":[],"capture_takes":[]},
+  "evidence":[{"id":"F01","claim":null,"code_ref":null,"build":null,"ui_path":null,
+    "access":null,"locale":null,"storefront":null,"capture":null,"observed":null,
+    "state":"unverified","owner":null}],
+  "settings":[{"field":null,"current":null,"proposed":null,"source":null,"risk":null,"owner":null}],
+  "experiment":{"variable":null,"control":null,"variant":null,"audience":null,
+    "primary_metric":null,"guardrail":null,"decision_rule":null}
+}
