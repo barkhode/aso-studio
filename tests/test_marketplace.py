@@ -74,6 +74,15 @@ class MarketplaceTests(unittest.TestCase):
                 self.assertIn("Never fetch or import raw reviews", text)
                 self.assertNotIn("Collect terms from actual reviews", text)
 
+    def test_claude_directory_is_conversation_only(self):
+        directory = ROOT / "directory/claude"
+        self.assertTrue((directory / "skills/aso-studio/SKILL.md").is_file())
+        self.assertFalse(any(p.suffix == ".py" for p in directory.rglob("*")))
+        self.assertEqual((directory / "assets/icon.svg").read_bytes(), (PLUGIN / "assets/icon.svg").read_bytes())
+        manifest = json.loads((directory / ".claude-plugin/plugin.json").read_text())
+        self.assertEqual(manifest["author"]["name"], "barKHODE")
+        self.assertFalse({"mcpServers", "hooks", "agents", "commands"} & manifest.keys())
+
     def test_archives_are_repeatable_scoped_and_runnable(self):
         for target in ("one", "two"):
             self.invoke(ROOT / "tools/marketplace.py", "--out", target)
@@ -86,6 +95,8 @@ class MarketplaceTests(unittest.TestCase):
                 self.assertEqual(".claude-plugin/plugin.json" in z.namelist(), is_claude)
                 self.assertEqual(".codex-plugin/plugin.json" in z.namelist(), not is_claude)
                 self.assertIn("skills/aso-studio/SKILL.md", z.namelist())
+                if (ROOT / "LICENSE").is_file():
+                    self.assertEqual(z.read("LICENSE"), (ROOT / "LICENSE").read_bytes())
                 self.assertTrue(all(not Path(n).is_absolute() and ".." not in Path(n).parts
                                     for n in z.namelist()))
                 extracted = self.work / package.stem
