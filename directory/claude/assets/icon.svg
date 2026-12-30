@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>ASO Studio by barKHODE</title>
+  <rect width="512" height="512" rx="115" fill="#14161c"/>
+  <g fill="#d4ff4f" transform="translate(69 88) skewX(-15)">
+    <rect x="81" y="212" width="86" height="124" rx="22"/>
+    <rect x="197" y="106" width="86" height="230" rx="22"/>
+    <rect x="313" y="0" width="86" height="336" rx="22"/>
+  </g>
+</svg>
