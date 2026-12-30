@@ -66,6 +66,14 @@ class MarketplaceTests(unittest.TestCase):
         self.assertNotIn("--lookup", research)
         self.assertNotIn("urllib.request", (self.installed / "scripts/research.py").read_text())
 
+    def test_market_evidence_is_limited_to_curated_inputs(self):
+        for name in ("SKILL.md", "references/stores.md", "references/research.md"):
+            with self.subTest(name=name):
+                text = (self.installed / name).read_text()
+                self.assertIn("owner-approved aggregate counts", text)
+                self.assertIn("Never fetch or import raw reviews", text)
+                self.assertNotIn("Collect terms from actual reviews", text)
+
     def test_archives_are_repeatable_scoped_and_runnable(self):
         for target in ("one", "two"):
             self.invoke(ROOT / "tools/marketplace.py", "--out", target)
