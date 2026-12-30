@@ -1,0 +1,16 @@
+{
+  "name": "barkhode",
+  "owner": {
+    "name": "barKHODE"
+  },
+  "plugins": [
+    {
+      "name": "aso-studio",
+      "source": "./plugins/aso-studio",
+      "description": "Prepare Apple App Store and Google Play copy, screenshots and preview videos from a mobile app brief, selected source files and approved screen captures."
+    }
+  ],
+  "metadata": {
+    "description": "Mobile app launch tools published by barKHODE."
+  }
+}
