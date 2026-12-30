@@ -1,0 +1,7 @@
+{
+  "brand":"","locale":"en-US","build":"","first_release":true,
+  "apple":{"name":"","subtitle":"","keywords":"","promotional_text":"","description":"",
+    "primary_category":"","secondary_category":"","privacy_url":"","support_url":"","marketing_url":""},
+  "play":{"title":"","short_description":"","full_description":"","category":"",
+    "tags":[],"contact_email":"","privacy_url":"","video_url":""}
+}
