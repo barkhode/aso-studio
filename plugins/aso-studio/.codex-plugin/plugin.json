@@ -1,0 +1,40 @@
+{
+  "name": "aso-studio",
+  "version": "1.0.0",
+  "description": "Prepare Apple App Store and Google Play copy, screenshots and preview videos from a mobile app brief, selected source files and approved screen captures.",
+  "author": {
+    "name": "barKHODE",
+    "url": "https://github.com/barkhode"
+  },
+  "homepage": "https://barkhode.github.io/aso-studio/",
+  "repository": "https://github.com/barkhode/aso-studio",
+  "keywords": [
+    "aso",
+    "app-store-optimization",
+    "google-play",
+    "ios",
+    "android",
+    "screenshots"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "ASO Studio",
+    "shortDescription": "Plan and check store listings",
+    "longDescription": "Prepare an Apple App Store or Google Play release from your app brief. Compare titles, draft localized copy, check keyword budgets and plan a screenshot sequence. Work from pasted text or, where permitted, use the bundled Python tools to audit a selected project and generate review files from approved media. Rendering requires extra local tools. No store credentials required. Nothing is published automatically.",
+    "developerName": "barKHODE",
+    "category": "Developer Tools",
+    "capabilities": [],
+    "websiteURL": "https://barkhode.github.io/aso-studio/",
+    "privacyPolicyURL": "https://github.com/barkhode/aso-studio/blob/main/PRIVACY.md",
+    "supportURL": "https://github.com/barkhode/aso-studio/issues",
+    "defaultPrompt": [
+      "Draft an Apple App Store name, subtitle and keyword set from my release brief.",
+      "Review my Google Play listing and identify claims that still need proof.",
+      "Plan six screenshots and a 20-second preview from the attached product walkthrough."
+    ],
+    "brandColor": "#14161C",
+    "brandColorDark": "#D4FF4F",
+    "composerIcon": "./assets/icon.svg",
+    "logo": "./assets/icon.svg"
+  }
+}
