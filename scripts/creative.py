@@ -84,7 +84,7 @@ def screenshot(plan,shot,i,w,h,root,palette,hashes):
         backdrop=img(root,shot["backdrop"],hashes)
         direction="to top" if cut else "to bottom"
         snip+=f'<img src="{backdrop}" style="width:100%;height:100%;object-fit:cover"><div style="width:100%;height:100%;background:linear-gradient({direction},{bg}f5,{bg}cc 18%,{bg}08 43%)"></div>'
-    if plan.get("ribbon",True): snip+=ribbon(i,H,wave)
+    if plan.get("ribbon",False): snip+=ribbon(i,H,wave)
     side=shot.get("align","center")
     check(side in ("start","center"),"Use start or center alignment")
     width=w*(.88 if not wide else .90)
@@ -111,7 +111,9 @@ def banner(root,key,spec,colors,hashes):
     w,h,x,y,sw,sh=ART[key]
     bg,ink,accent,wave=[color(c) for c in spec.get("colors",colors)]
     b=f'<div style="width:100%;height:100%;background:radial-gradient(ellipse at 50% 95%,{wave},{bg} 79%)"></div>'
-    if spec.get("backdrop"):
+    if spec.get("flat"):
+        b=f'<div style="width:100%;height:100%;background:{bg}"></div>'
+    elif spec.get("backdrop"):
         b+=f'<img style="width:100%;height:100%;object-fit:cover" src="{img(root,spec["backdrop"],hashes)}">'
     else:
         # Elliptical tracks flank the safe zone. Their edges are intentionally expendable.

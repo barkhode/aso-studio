@@ -1,4 +1,6 @@
-# ASO Studio
+# ASO Studio 2.0
+
+Build three distinct visual treatments from matching app screens. Choose an audience, mark the proof in each crop, and compare the gallery, alternate lead, mood boards and review checks in light or dark mode. The portable renderer works offline with locally installed Playwright and Chromium. Read the [creative guide](skills/aso-studio/references/creative.md) and [font notices](skills/aso-studio/references/fonts.md) for details.
 
 Prepare an App Store or Google Play listing from a release brief. ASO Studio compares title options, writes localized metadata, checks keyword budgets, and identifies which claims need stronger evidence. Each proposed screenshot ties a customer benefit to an actual screen. A preview plan includes the sequence, timing and poster choice.
 

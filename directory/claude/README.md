@@ -8,6 +8,12 @@ Turn a short mobile app brief into a store listing, a screenshot plan and a vide
 
 Include your platform, country, language, audience, shipping features and paid restrictions. Add redacted screenshots or approved notes if available. You can also ask for just one part, such as a keyword review or a stronger opening frame.
 
+## Explore three creative directions
+
+> Our timer uses lime for work and violet for rest. Compare a bold sports poster, an editorial layout and a continuous track illustration. Describe what each would show in the opening three panels. Recommend one and give me six headlines with the exact screen to capture for each.
+
+The response can include a written mood board, a crop and localization checklist, a lead variation and a plan for comparing results. All visual guidance is descriptive. Bring licensed artwork, real app screens and recordings to your own production workflow.
+
 ## Scope and data
 
 This directory edition works entirely in conversation. It analyzes the material you choose to share and returns text, layouts, shot lists and checks. It does not run software, render files, collect public reviews, connect to store accounts or publish changes. The separate GitHub edition includes local automation for developers who need to process their own captures.
