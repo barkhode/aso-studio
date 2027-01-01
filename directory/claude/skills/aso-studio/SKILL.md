@@ -1,6 +1,6 @@
 ---
 name: aso-studio
-description: Prepare a localized Apple App Store or Google Play listing, audit keywords and product claims, plan screenshots and app previews, or design a conversion experiment from a mobile release brief and approved evidence.
+description: Prepare a localized Apple App Store or Google Play listing, audit keywords and product claims, compare three creative directions, plan screenshots and app previews, or design a conversion experiment from a mobile release brief and approved evidence.
 ---
 
 # ASO Studio
@@ -31,7 +31,11 @@ Show counts next to the copy, keeping counts outside the paste-ready fields. Cou
 
 ## Plan creative assets
 
-Start with the result, then demonstrate the user action and the differentiator. For a full gallery suggest six panels if evidence supports them. Give each one short headline, its proof screen, crop, focal point, visual hierarchy, alt text and any paid restriction. Vary pacing while using consistent typography and contrast. Check legibility at search-result size. A continuous motif can span panels but every panel must make sense alone. Use actual app screens and cleared art. Avoid fake device controls, badges, reviews, fabricated outcomes and unsupported superlatives.
+For a full campaign, compare three distinct visual directions in words. Choose from playful 3D, editorial, panorama, product detail, cinematic, Swiss grid, gamified and luxury. Match the selected styles to the app's audience, voice and visual identity. For each, describe the palette, type, composition, how the first three frames differ and one potential drawback. Recommend one direction with a clear reason. Supply a supporting-art brief only when it improves understanding. Leave any generation, licensing and rendering to the owner.
+
+Start with the result, then demonstrate the user action and the differentiator. Plan 6–10 Apple panels or 6–8 Play panels when evidence supports that many. Prefer a shorter set when useful evidence runs out. Give each panel a short headline, its proof screen, crop, protected focal point, visual hierarchy, alt text and any paid restriction. Vary pacing within one visual system. Keep important words and controls clear of seams. Every panel must make sense alone. Use actual app screens and cleared art. Avoid fake device controls, badges, reviews, fabricated outcomes and unsupported superlatives.
+
+For the chosen concept, suggest a first-frame alternative that changes just one variable. Ask the designer to check the first three panels at around 120 pixels wide in both light and dark surroundings. Identify what viewers should recognize, verify translated glyphs and defer final approval to a human reviewer. Give qualitative feedback only on visible work. Never claim an automated score or a measured conversion effect from a storyboard.
 
 Write separate briefs for the Apple product header, search result and Play feature graphic when requested. Keep the icon, first visible assets and fallback placement coherent. Label any simulated listing as a concept. Name what to capture for each locale and device, and flag unavailable placements or unknown technical requirements.
 

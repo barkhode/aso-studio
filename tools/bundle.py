@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 TARGET = ROOT / "ASO-Studio.py"
 GROUPS = ("scripts/*.py", "assets/*.json", "references/*.md")
-EXAMPLE = ("timer.html", "mark.html", "cuts.json", "batch.json", "rehearse.py", "listing.json")
+EXAMPLE = ("track.b64", "timer.html", "mark.html", "cuts.json", "batch.json", "rehearse.py", "listing.json")
 
 
 def literal(content: str) -> str:

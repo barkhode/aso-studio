@@ -1,9 +1,9 @@
 <p align="center">
-  <img src="docs/media/hero.svg" width="100%" alt="ASO Studio by barKHODE. App Store optimization for Claude Code, Codex and Python, illustrated with Repdeck timer screenshots.">
+  <img src="docs/media/hero.svg" width="100%" alt="ASO Studio 2.0 by barKHODE. A continuous running track crosses three campaign posters.">
 </p>
 
 <p align="center">
-  <strong>One workflow for Apple App Store and Google Play listings.</strong>
+  <strong>Three art directions from your real app. Built for Claude Code and Codex.</strong>
 </p>
 <p align="center">
   <a href="https://skills.sh/barkhode/aso-studio/aso-studio">Skills.sh</a> &nbsp; · &nbsp;
@@ -51,7 +51,7 @@ codex plugin add aso-studio@barkhode
 
 The portable package uses supplied market data and cleared screenshots or recordings. It has no device control or live catalog lookup. The full CLI below also supports optional capture on test devices, an explicit Apple public lookup, and a reproducible demo.
 
-**Review the packages** · [Claude Code ZIP](https://barkhode.github.io/aso-studio/packages/aso-studio-claude-1.0.1.zip) · [OpenAI ZIP](https://barkhode.github.io/aso-studio/packages/aso-studio-openai-1.0.1.zip) · [SHA-256 checksums](https://barkhode.github.io/aso-studio/packages/SHA256SUMS)
+**Review the packages** · [Claude Code ZIP](https://barkhode.github.io/aso-studio/packages/aso-studio-claude-2.0.0.zip) · [OpenAI ZIP](https://barkhode.github.io/aso-studio/packages/aso-studio-openai-2.0.0.zip) · [SHA-256 checksums](https://barkhode.github.io/aso-studio/packages/SHA256SUMS)
 
 The [Claude directory edition](directory/claude) works in conversation only. It prepares copy, evidence checks, storyboards and measurement plans. Choose a direct install above if you need the Python helpers. Directory publication is subject to each platform’s review.
 
@@ -83,7 +83,19 @@ The CLI works independently of either agent. The [single-file distribution](ASO-
 
 The example builds a fictional interval timer called **Repdeck**. It records a working session, captures the interface in six states and renders separate sets for Apple and Google Play.
 
-![Repdeck screenshot sequence showing a work timer, the editor, rest, presets, controls and weekly progress](docs/media/screens.svg)
+### Repdeck · one workout, three directions
+
+The same six captures tell a different story in each column. Race day enlarges the countdown. Studio treats it like a watch face. Trackside connects each group of three with one continuous running track.
+
+| Race day | Studio | Trackside |
+| --- | --- | --- |
+| [![Timing and intervals in lime and black](docs/media/race.jpg)](docs/media/race.jpg) | [![An editorial timer in warm paper and lilac](docs/media/studio.jpg)](docs/media/studio.jpg) | [![A terracotta track runs behind six real demo states](docs/media/track.jpg)](docs/media/track.jpg) |
+
+[**Compare all three at full size**](https://barkhode.github.io/aso-studio/#showcase) · [Art direction guide](references/creative.md) · [Campaign inputs](assets/creative.json)
+
+Version 2.0 samples colors from your captures and recommends three of eight directions using your audience, category and voice. Supply a protected crop, local artwork with rights information and a claim source for each feature. For optional original illustration or photography, use the supporting-art prompts in a generation tool you choose. No external model call, hidden upload or store login is required.
+
+Each campaign includes a light and dark review page, editable plan, placement art when supplied, mood boards, a separate lead treatment, and a scored layout report. A bounded repair pass can improve the composition. It never writes evidence or approves a listing. The score measures geometry and repetition within a set. Judge the actual designs and test conversion separately.
 
 **Try the demo** with Python Playwright, Chromium and an FFmpeg installation that includes `ffprobe`, `libx264`, AAC, `drawtext`, `bbox` and `freezedetect`. Use an isolated Python environment.
 
@@ -95,7 +107,7 @@ python3 -m playwright install chromium
 python3 ASO-Studio.py demo ./timer-demo
 ```
 
-Open `timer-demo/review/review.html` in your browser. Use a new directory for each run. Inter is the example typeface. A system fallback can change line breaks and crops.
+Open `timer-demo/review/review.html` in your browser. Use a new directory for each run. Open the campaign links to inspect all three directions. The example renders Latin text with [bundled OFL fonts](references/fonts.md) and system fallbacks. Trackside uses an original generated running-track background. Captures and the screen recording come from the included fictional timer.
 
 | Output | What to inspect |
 | --- | --- |
@@ -122,9 +134,12 @@ python3 ASO-Studio.py scan ../my-mobile-app --out ../store-brief/scan.json
 Edit the generated templates. Match the build and locale across plans, place the source media beside each plan, and remove unused placements. Then run the checks and build a review folder.
 
 ```bash
+python3 ASO-Studio.py campaign ../store-brief/creative.json --brief
 python3 ASO-Studio.py listing ../store-brief/listing.json ../copy-check --strict
 python3 ASO-Studio.py build ../store-brief/batch.json ../store-review
 ```
+
+To render only the creative review, use `python3 ASO-Studio.py campaign ../store-brief/creative.json ../concepts`. For a machine-readable failure after rendering unresolved checks, add `--strict`. Each locale needs approved localized copy and captures. Use the [multi-locale manifest](references/api.md) to render multiple sets in one run.
 
 A scan identifies code worth checking. A release build establishes what customers can use. Verify account tiers, geography, feature flags, permissions and purchase requirements before publishing a claim.
 
@@ -135,7 +150,7 @@ A scan identifies code worth checking. A release build establishes what customer
 | Trace screens, routes and paywalls | [Source audit](references/audit.md) | `scan` |
 | Compare search terms by market | [Keyword research](references/research.md) | `research` |
 | Write and validate localized fields | [Store settings](references/stores.md) | `listing` |
-| Compose screenshots and placement art | [Creative production](references/creative.md) | `creative` |
+| Compose screenshots and placement art | [Creative production](references/creative.md) | `campaign` · `creative` |
 | Record, cut and inspect footage | [Motion and capture](references/video.md) | `capture` · `video` · `loop` |
 | Compare performance exports | [Measurement](references/measure.md) | `measure` |
 | Automate a release review | [Batch and API](references/api.md) | `build` · `api` |

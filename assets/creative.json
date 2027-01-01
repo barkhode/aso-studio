@@ -1,13 +1,19 @@
 {
-  "platform":"apple","device":"iphone","locale":"en-US","build":"demo-1",
-  "source_kind":"demo","palette":"tide","font":"Inter","ribbon":true,
-  "shots":[
-    {"file":"today.png","headline":"See your\nwhole day","emphasis":"whole day","alt":"Today view with a timed list of tasks.","layout":"top"},
-    {"file":"move.png","headline":"Move a task\nin seconds","emphasis":"Move a task","alt":"The task editor shows a selected time.","layout":"bottom","fit":true},
-    {"file":"calendar.png","headline":"Spot an\nopen hour","emphasis":"open hour","alt":"A gap appears between two calendar events.","layout":"tilt"}
+  "platform": "apple", "device": "iphone", "locale": "en-US", "build": "demo-1",
+  "source_kind": "demo", "ribbon": false,
+  "brand": {
+    "name": "Daybook", "audience": "Adults planning their week",
+    "category": "Productivity", "voice": "Calm, practical and clear", "colors": []
+  },
+  "title": "Daybook", "subtitle": "Plan your week",
+  "shots": [
+    {"file":"today.png","headline":"See your\nwhole day","alt":"Today view with a timed list of tasks.","verified":false,"evidence":""},
+    {"file":"move.png","headline":"Move a task\nto tomorrow","alt":"Task editor with the next day selected.","verified":false,"evidence":""},
+    {"file":"calendar.png","headline":"Find an\nopen hour","alt":"A gap between two calendar events.","verified":false,"evidence":""},
+    {"file":"repeat.png","headline":"Repeat your\nroutine","alt":"Weekday repeat settings in the task editor.","verified":false,"evidence":""},
+    {"file":"remind.png","headline":"Set a\nreminder","alt":"A reminder set to ten minutes before a task.","verified":false,"evidence":""},
+    {"file":"review.png","headline":"Look back\nat your week","alt":"Weekly view with completed tasks.","verified":false,"evidence":""}
   ],
-  "art":{
-    "header":{"file":"wordmark.png"},
-    "search":{"file":"today.png","crop":[100,480,1090,550]}
-  }
+  "variant": {"headline":"A day\nat a glance","verified":false,"evidence":""},
+  "art": {"header":{"file":"wordmark.png"},"search":{"file":"today.png","crop":[100,480,1090,550]}}
 }

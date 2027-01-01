@@ -5,7 +5,7 @@ from pathlib import Path
 from listing import unique_fields
 
 BASE=Path(__file__).resolve().parent
-TOOLS=("scan","research","listing","creative","video","loop","measure")
+TOOLS=("scan","research","listing","creative","campaign","video","loop","measure")
 def doctor():
     deps={k:shutil.which(k) is not None for k in ("ffmpeg","ffprobe")}
     deps["playwright"]=importlib.util.find_spec("playwright") is not None
@@ -63,6 +63,9 @@ def placement(out,plan,jobs):
         subtitle=esc(meta.get("subtitle" if store=="apple" else "short_description") or "")
         text=f'<article dir="auto"><b>{name}</b><span>{subtitle}</span></article>'
         folder=job["folder"]
+        if job["op"]=="campaign":
+            parts.append(f'<section><small>{label} • Campaign</small>{text}<article><a href="{folder}/review.html">Compare three art directions</a></article></section>')
+            continue
         if job["op"]=="video":
             movie=next((out/folder).glob("*preview.mp4"))
             parts.append(f'<section><small>{label} • Preview</small>{text}<video controls muted playsinline poster="{folder}/poster.png" src="{movie.relative_to(out).as_posix()}"></video></section>')
@@ -91,7 +94,7 @@ def placement(out,plan,jobs):
 def build(batch,out):
     batch=batch.resolve()
     plan=read(batch)
-    require(isinstance(plan,dict) and set(plan)<={"listing","creative","video","loops"},"Unknown batch fields")
+    require(isinstance(plan,dict) and set(plan)<={"listing","creative","video","loops","campaign"},"Unknown batch fields")
     root=batch.parent
     listing=path_under(root,plan["listing"])
     meta=read(listing)
@@ -99,7 +102,7 @@ def build(batch,out):
     out=out.resolve() if not out.is_symlink() else out
     require(not out.exists() and not out.is_symlink(),"Choose a new output path")
     jobs=[]
-    for op in ("creative","video"):
+    for op in ("creative","campaign","video"):
         group=plan.get(op,[])
         require(isinstance(group,list),op+" must be a list")
         for i,n in enumerate(group,1):
@@ -161,7 +164,7 @@ def main():
             print(json.dumps(dict(id=req_id,**response)),flush=True)
         return 0
     if args.action=="init":
-        shutil.copytree(BASE.parent/"assets",args.dest)
+        shutil.copytree(BASE.parent/"assets",args.dest,ignore=shutil.ignore_patterns("faces.json"))
         result={"plans":str(args.dest),"note":"Replace sample values, remove unused plans and use only cleared local inputs."}
     elif args.action=="doctor":result=doctor()
     else:result=build(args.batch,args.dest)

@@ -1,254 +1,155 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ASO Studio · App Store optimization for Claude Code &amp; Codex</title>
-<meta name="description" content="Audit your app, draft store copy and turn real captures into screenshot sets and preview videos. A local toolkit for Claude Code, Codex and Python by barKHODE.">
-<meta name="theme-color" content="#101115">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23101115'/%3E%3Cpath fill='%23d4ff4f' d='M7 51l4-16h10l-4 16zm15 0l7-27h10l-7 27zm15 0l10-39h10L47 51z'/%3E%3C/svg%3E">
-<style>
-:root{color-scheme:dark;--acid:#d4ff4f;--ink:#101115;--line:#34353b;--paper:#f6f7f5;--muted:#b5b6c0;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
-*{box-sizing:border-box}
-body{margin:0;background:var(--ink);color:var(--paper);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:-.02em}
-a{color:inherit;text-decoration:none}
-button,input,textarea{font:inherit;color:inherit;letter-spacing:inherit}
-button{cursor:pointer;background:none;border:none;padding:0}
-button,a{touch-action:manipulation}
-a:hover,button:hover{color:var(--acid)}
-:focus-visible{outline:3px solid #ab95ff;outline-offset:5px}
-h1,h2,p{margin:0}
-.wrap{width:min(1240px,90%);margin:auto}
-.top,nav,.brand,.actions,.row,footer,.toolbar{display:flex;align-items:center}
-.top,footer,.toolbar{justify-content:space-between}
-.top{min-height:84px;border-bottom:1px solid var(--line)}
-.brand{font-size:23px;letter-spacing:-.065em;font-weight:700;gap:12px}
-.mark{display:inline-flex;align-items:end;gap:3px;transform:skew(-15deg);margin:0 3px}
-.mark i{width:7px;height:24px;background:var(--acid);border-radius:2px}
-.mark i:first-child{height:9px}.mark i:nth-child(2){height:17px}
-nav,.actions{gap:28px;font-weight:560}
-nav{font-size:15px}
-.repo{padding:9px 16px;border:1px solid #595a60;border-radius:30px}
-.hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 87% 29%,#32303f,transparent 52%)}
-.lead{min-height:clamp(580px,48vw,700px);display:flex;align-items:center;position:relative}
-.copy{width:52%;position:relative;z-index:1;padding-block:60px}
-.tag,.small{font:600 12px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.11em;color:var(--acid)}
-h1,h2{font-weight:650;line-height:.99;letter-spacing:-.07em;text-wrap:balance}
-h1{font-size:clamp(58px,6.8vw,101px);margin:25px 0}
-h1 em{font-style:normal;color:var(--acid)}
-.intro{color:#c9cbd1;font-size:clamp(18px,1.5vw,22px);max-width:475px;text-wrap:pretty}
-.actions{margin-top:38px}
-.cta,.watch{display:inline-flex;align-items:center;justify-content:center;gap:12px}
-.cta{background:var(--acid);color:var(--ink);border-radius:40px;padding:15px 24px;font-weight:650}
-.cta:hover{color:var(--ink);background:#e4ff90}
-.watch svg{width:32px}
-.art{width:48%;height:100%;position:absolute;right:0;top:0;display:grid;place-items:center;isolation:isolate}
-.art:before{content:"";position:absolute;inset:-62% -35%;transform:rotate(37deg);background:repeating-radial-gradient(ellipse at center,transparent 0 16px,#d4ff4f30 17px,transparent 18px 26px);mask-image:linear-gradient(85deg,transparent 16%,black 57%,transparent 84%);z-index:-1}
-.ribbon{width:103%;display:flex;gap:3%;transform:rotate(10deg)}
-.frame{display:block;position:relative;aspect-ratio:255/554;overflow:hidden;width:31.33%;border-radius:9%/4.15%;background:#191a20}
-.frame img{display:block;position:absolute;top:-1.62455%;left:calc(var(--n) * -105.098%);width:627.451%;height:110.289%}
-.ribbon .frame{box-shadow:0 26px 48px #0007;outline:1px solid #ffffff2e}
-.ribbon .frame:nth-child(2){transform:translateY(-17%)}
-.ribbon .frame:first-child{transform:translateY(14%)}
-.strip{border-block:1px solid var(--line);background:#16171c}
-.strip .wrap{display:flex;justify-content:space-between;gap:12px;padding:24px 0;font-size:15px;color:#dadbe0;flex-wrap:wrap}
-.strip span:before{content:"";display:inline-block;margin-right:10px;width:7px;height:7px;border-radius:50%;background:var(--acid)}
-.section{padding:94px 0}
-.split{display:grid;grid-template-columns: .85fr 1.15fr;gap:9%;align-items:center}
-h2{font-size:clamp(38px,4.6vw,66px);margin:18px 0 24px}
-.detail{color:var(--muted);max-width:460px;font-size:18px}
-.jump{display:inline-block;margin-top:26px;color:var(--acid);border-bottom:1px solid}
-.lab{padding:clamp(18px,3vw,42px);border-radius:26px;background:#eeeff2;color:var(--ink);min-width:0}
-.lab label,.small{display:block;font-size:13px;font-weight:600}
-.lab label{margin-bottom:7px}
-.lab output{float:right;font:13px/1.45 var(--mono);color:#545565}
-.lab output.warn{color:#b21d2c;font-weight:700}
-input,textarea{display:block;resize:vertical;background:white;border:1px solid #d4d5db;border-radius:10px;width:100%;padding:10px 13px;margin-bottom:17px;line-height:1.35}
-.lab small{display:block;color:#484951;font-size:14px;letter-spacing:-.01em}
-.row{gap:14px;margin-bottom:24px;padding-bottom:21px;border-bottom:1px solid #cdced4}
-.appmark{width:58px;height:58px;display:grid;place-items:center;border-radius:15px;background:var(--ink);flex-shrink:0}
-.row>div{min-width:0}
-.row b,.row span{display:block;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
-.row b{font-size:19px}.row span{font-size:15px;color:#5d5e67}
-#install{border-block:1px solid var(--line);background:#17181e}
-.shell{background:#0b0c10;border:1px solid #3b3c44;border-radius:20px;min-width:0;overflow:hidden}
-.toolbar{padding:14px 18px;border-bottom:1px solid var(--line);gap:12px;flex-wrap:wrap}
-.switch{display:flex;gap:4px}
-.toolbar button{font-size:14px;padding:9px 12px;font-weight:600;border-radius:10px}
-.switch button[aria-pressed=true]{background:#31333b;color:var(--acid)}
-#copy{color:var(--acid)}
-pre{white-space:pre-wrap;word-break:break-word;font:14px/1.8 var(--mono);padding:26px 22px;margin:0}
-#next{color:#cbcad6;font-size:15px;padding:0 22px 24px}
-.guides{padding:60px 0}
-.guides .tag{margin-bottom:20px}
-.guides a{display:flex;justify-content:space-between;font-size:clamp(19px,2.3vw,32px);padding:18px 0;border-top:1px solid var(--line);letter-spacing:-.045em}
-.guides a:after{content:"↗";color:#b7a8ff}
-footer{padding:28px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
-dialog{border:1px solid #41424a;padding:10px;border-radius:24px;background:#15161b;width:min(94vw,39vh,400px);overflow:auto}
-dialog::backdrop{background:#050609da;backdrop-filter:blur(9px)}
-dialog .toolbar{padding:0 6px 7px;border:0}
-dialog button{color:var(--acid)}
-video{display:block;width:100%;border-radius:14px;background:#0b0b10;max-height:76vh}
-dialog p{padding:10px 5px 4px;font-size:13px;color:var(--muted)}
-@media(max-width:900px){
-  .split{gap:4%}.lead{min-height:520px}.intro{max-width:355px}.actions{gap:18px;font-size:14px}.cta{padding:14px 18px}
-  .strip .wrap{font-size:13px}.detail{font-size:16px}
-}
-@media(max-width:760px){
-  .top{min-height:70px}nav>a:not(.repo){display:none}nav{font-size:14px}
-  .lead{display:block}.copy{width:100%;padding:52px 0 24px}.intro{max-width:470px}
-  h1{font-size:clamp(48px,11.7vw,80px);margin:17px 0 20px}
-  .art{position:relative;width:min(92%,430px);margin:56px auto 48px}
-  .art:before{inset:-46% -66%}.actions{margin-top:24px;gap:16px;flex-wrap:wrap}
-  .strip .wrap{display:grid;grid-template-columns:1fr 1fr;font-size:13px}
-  .split{grid-template-columns:1fr;gap:32px}.section{padding:58px 0}
-  .toolbar{padding:10px 8px;gap:2px}.toolbar button{padding:8px;font-size:13px}pre{font-size:13px;padding:20px 16px}
-  .lab{border-radius:18px}.lab small{font-size:13px}.watch{gap:7px}
-}
-</style>
-<script defer src="media/replay.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141519">
+  <title>ASO Studio 2.0 · App Store optimization for Claude Code and Codex</title>
+  <meta name="description" content="Compare three campaigns built from one app. Audit code, prepare store listings and turn real captures into screenshots and preview videos with Claude Code, Codex or Python.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23141519'/%3E%3Cpath fill='%23d4ff4f' d='M7 51l4-16h10l-4 16zm15 0l7-27h10l-7 27zm15 0l10-39h10L47 51z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="media/studio.css">
+  <script defer src="media/studio.js"></script>
 </head>
 <body>
 <header class="wrap top">
-  <a class="brand" href="#top"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>ASO Studio</a>
-  <nav aria-label="Main"><a href="#try">Try it</a><a href="#install">Install</a><a href="#guides">Guides</a><a class="repo" href="https://github.com/barkhode/aso-studio">GitHub ↗</a></nav>
+  <a class="brand" href="#showcase"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>ASO Studio <sup>2.0</sup></a>
+  <nav aria-label="Main">
+    <a href="#try">Listing lab</a><a href="#install">Install</a><a href="#guides">Guides</a>
+    <a class="repo" href="https://github.com/barkhode/aso-studio">GitHub <span aria-hidden="true">↗</span></a>
+  </nav>
 </header>
-<main id="top">
-<section class="hero">
-  <div class="wrap lead">
-    <div class="copy">
-      <p class="tag">App Store Optimization</p>
-      <h1>From app code<br>to <em>store page.</em></h1>
-      <p class="intro">Use Claude Code or Codex to audit your build and write your listing. Turn real captures into screenshots and preview videos with local Python tools.</p>
+
+<main>
+  <section class="wrap showcase" id="showcase" aria-labelledby="headline">
+    <div class="brief">
+      <p class="label">App Store optimization</p>
+      <h1 id="headline">One app.<br><em>Three directions.</em></h1>
+      <p class="intro">Use Claude Code, Codex or Python to audit an app, check its listing and turn real screenshots into campaigns for the App Store and Google Play.</p>
       <div class="actions">
         <a class="cta" href="#install">Get started <span aria-hidden="true">↓</span></a>
-        <button class="watch" id="open"><svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><circle cx="18" cy="18" r="17" stroke="currentColor"/><path d="M15 11L25 18L15 25Z" fill="currentColor"/></svg>Watch demo · 18s</button>
+        <button id="open" aria-haspopup="dialog"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="15" stroke="currentColor"/><path d="M13 10.5L22 16L13 21.5Z" fill="currentColor"/></svg>Watch demo · 18s</button>
       </div>
     </div>
-    <div class="art">
-      <div class="ribbon" role="img" aria-label="Repdeck demo screenshots. Time every round, set work and rest, and see when to recover.">
-        <span class="frame" style="--n:0"><img src="media/screens.svg" alt=""></span>
-        <span class="frame" style="--n:1"><img src="media/screens.svg" alt=""></span>
-        <span class="frame" style="--n:2"><img src="media/screens.svg" alt=""></span>
+    <div class="picker">
+      <div class="spread"><h2 class="label">Repdeck / Sample campaign</h2><button id="compare" aria-haspopup="dialog">Compare all <span aria-hidden="true">↗</span></button></div>
+      <div class="directions" role="group" aria-label="Choose a creative direction">
+        <button data-look="race" aria-pressed="true" aria-controls="board"><span>01</span> Race day <small>Bold type</small></button>
+        <button data-look="studio" aria-pressed="false" aria-controls="board"><span>02</span> Studio <small>Editorial</small></button>
+        <button data-look="track" aria-pressed="false" aria-controls="board"><span>03</span> Trackside <small>Panorama</small></button>
       </div>
     </div>
-  </div>
-</section>
-<div class="strip"><div class="wrap"><span>Apple App Store</span><span>Google Play</span><span>Python 3.10+</span><span>Local CLI &amp; API</span></div></div>
-<section class="wrap section split" id="try">
-  <div><p class="tag">01 / Try the copy check</p>
-    <h2>How much<br>will fit?</h2>
-    <p class="detail">Edit this sample iPhone listing. Watch the title and subtitle change together. Try adding an accented word to see how UTF-8 affects your keyword budget.</p>
-    <a class="jump" href="https://github.com/barkhode/aso-studio/blob/main/references/stores.md">Read the store field guide ↗</a>
-  </div>
-  <div class="lab">
-    <div class="row" aria-label="Illustrative search result"><div class="appmark"><div class="mark" aria-hidden="true"><i></i><i></i><i></i></div></div>
-      <div><b id="shown-name">Repdeck: Interval Timer</b><span id="shown-sub">Set work, rest and rounds</span></div>
-    </div>
-    <label for="name">App name <output id="nc" for="name"></output></label>
-    <input id="name" value="Repdeck: Interval Timer" autocomplete="off">
-    <label for="sub">Subtitle <output id="sc" for="sub"></output></label>
-    <input id="sub" value="Set work, rest and rounds" autocomplete="off">
-    <label for="terms">Keywords <output id="kc" for="terms"></output></label>
-    <textarea id="terms" rows="2" autocomplete="off" spellcheck="false">hiit,training,workout,exercise,countdown,circuit,recovery</textarea>
-    <small id="message" role="status"></small>
-    <small>Illustrative preview. Text stays in this tab. Confirm localized limits in App Store Connect.</small>
-  </div>
-</section>
-<section id="install"><div class="wrap section split">
-  <div><p class="tag">02 / Quickstart</p><h2>Run it locally.</h2>
-    <p class="detail">Choose an agent or use the terminal directly. Start with Python 3.10 or later on macOS or Linux. The environment check identifies any missing media tools.</p>
-    <a class="jump" href="https://github.com/barkhode/aso-studio#see-the-output">Rebuild the complete demo ↗</a>
-  </div>
-  <div class="shell">
-    <div class="toolbar">
-      <div class="switch" role="group" aria-label="Choose your tool">
-        <button aria-pressed="true" data-target="claude">Claude Code</button>
-        <button aria-pressed="false" data-target="codex">Codex</button>
-        <button aria-pressed="false" data-target="cli">CLI</button>
+    <figure class="board" id="board">
+      <a href="media/race.jpg" id="full" target="_blank" rel="noopener">
+        <img id="art" fetchpriority="high" src="media/race.jpg" width="904" height="1282" alt="Race day. Six Repdeck screenshots showing work, rest, interval settings, presets, controls and the weekly chart.">
+        <span class="spread"><span aria-live="polite" id="legend">01 / Race day</span><span>Full size ↗</span></span>
+      </a>
+    </figure>
+    <noscript><a href="media/studio.jpg">Studio</a> · <a href="media/track.jpg">Trackside</a></noscript>
+  </section>
+
+  <div class="paper">
+    <section class="wrap section split" id="try" aria-labelledby="lab-title">
+      <div>
+        <p class="label">Listing lab / iPhone</p>
+        <h2 id="lab-title">What fits in<br><em>one glance?</em></h2>
+        <p class="detail">Edit the name and subtitle to see them together. Try an accented word in the keyword field and watch the UTF-8 byte count change.</p>
+        <a class="jump" href="https://github.com/barkhode/aso-studio/blob/main/references/stores.md">Read the store field guide ↗</a>
       </div>
-      <button id="copy" aria-live="polite">Copy</button>
+      <div class="lab">
+        <div class="row" aria-label="Illustrative search result">
+          <div class="appmark" aria-hidden="true"><svg viewBox="0 0 32 26"><path d="M0 25 10 1h8L8 25zm12 0L22 1h10L22 25z"/></svg></div>
+          <div><b id="shown-name">Repdeck: Interval Timer</b><span id="shown-sub">Set work, rest and rounds</span></div>
+        </div>
+        <label for="name">App name <output id="nc" for="name"></output></label>
+        <input id="name" value="Repdeck: Interval Timer" autocomplete="off">
+        <label for="sub">Subtitle <output id="sc" for="sub"></output></label>
+        <input id="sub" value="Set work, rest and rounds" autocomplete="off">
+        <label for="terms">Keywords <output id="kc" for="terms"></output></label>
+        <textarea id="terms" rows="2" autocomplete="off" spellcheck="false">hiit,training,workout,exercise,countdown,circuit,recovery</textarea>
+        <small id="message" role="status"></small>
+        <small>Text stays in this tab. Confirm localized limits in App Store Connect.</small>
+      </div>
+    </section>
+  </div>
+
+  <section class="wrap section split" id="install" aria-labelledby="install-title">
+    <div>
+      <p class="label">Quickstart / 2.0.0</p>
+      <h2 id="install-title">Run it <em>locally.</em></h2>
+      <p class="detail">Choose an agent or the command line. Use Python 3.10+ on macOS or Linux. The environment check lists missing tools for rendering images and video.</p>
+      <a class="jump" href="https://github.com/barkhode/aso-studio#see-the-output">Rebuild the Repdeck demo ↗</a>
     </div>
-    <pre id="cmd">git clone https://github.com/barkhode/aso-studio.git
+    <div class="tools">
+      <div class="shell">
+        <div class="spread toolbar">
+          <div class="switch" role="group" aria-label="Choose your tool">
+            <button aria-pressed="true" data-target="claude">Claude Code</button>
+            <button aria-pressed="false" data-target="codex">Codex</button>
+            <button aria-pressed="false" data-target="cli">CLI</button>
+          </div>
+          <button id="copy" aria-live="polite">Copy</button>
+        </div>
+        <pre id="cmd">git clone https://github.com/barkhode/aso-studio.git
 cd aso-studio
 python3 ASO-Studio.py doctor
 python3 ASO-Studio.py install --target claude</pre>
-    <p id="next">In your app directory, start Claude Code and type /aso-studio.</p>
-  </div>
-</div></section>
-<section id="guides" class="wrap guides">
-  <h2 class="tag">03 / Field guides</h2>
-  <a href="https://github.com/barkhode/aso-studio/blob/main/references/audit.md">Verify features against your build</a>
-  <a href="https://github.com/barkhode/aso-studio/blob/main/references/research.md">Research search terms by market</a>
-  <a href="https://github.com/barkhode/aso-studio/blob/main/references/creative.md">Design screenshots, headers and search art</a>
-  <a href="https://github.com/barkhode/aso-studio/blob/main/references/video.md">Capture and edit a preview</a>
-  <a href="https://github.com/barkhode/aso-studio/blob/main/references/measure.md">Measure a listing change</a>
-  <a href="https://github.com/barkhode/aso-studio/blob/main/references/api.md">Connect the local API</a>
-</section>
+        <p id="next">In your app directory, start Claude Code and type /aso-studio.</p>
+      </div>
+      <div class="downloads" aria-label="Direct plugin downloads">
+        <a href="packages/aso-studio-claude-2.0.0.zip" download>Claude ZIP ↓</a>
+        <a href="packages/aso-studio-openai-2.0.0.zip" download>Codex ZIP ↓</a>
+        <a href="packages/SHA256SUMS">Checksums ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="workflow" class="wrap workflow" aria-labelledby="workflow-title">
+    <h2 class="label" id="workflow-title">Inside a campaign</h2>
+    <details>
+      <summary>Choose a visual direction</summary>
+      <p>Give the agent a target audience, a build and the screens that prove each claim. ASO Studio recommends three of eight design directions based on the brief. The mood boards show how the type, palette and compositions work together.</p>
+      <a class="jump" href="https://github.com/barkhode/aso-studio/blob/main/references/creative.md">Prepare the art brief ↗</a>
+    </details>
+    <details>
+      <summary>Render from real captures</summary>
+      <p>Place your approved captures beside the campaign plan. The local renderer keeps the interface intact and sets the headline separately. Supporting artwork is optional. You supply those assets and confirm the rights.</p>
+      <pre>python3 ASO-Studio.py campaign plan.json --brief
+python3 ASO-Studio.py campaign plan.json ./concepts-01</pre>
+      <p>Use your own plan and a new output folder. Rendering requires Python Playwright and Chromium.</p>
+    </details>
+    <details>
+      <summary>Review the result</summary>
+      <p>Compare the opening frames at thumbnail size. Look for clipped type, unreadable controls and claims you can’t verify. Pick one change to test. A design check can flag a weak crop, but only store data can tell you how a change affects downloads.</p>
+      <a class="jump" href="https://github.com/barkhode/aso-studio/blob/main/references/measure.md">Plan a test ↗</a>
+    </details>
+  </section>
+
+  <section id="guides" class="wrap guides" aria-labelledby="guide-title">
+    <h2 class="label" id="guide-title">Field guides</h2>
+    <a href="https://github.com/barkhode/aso-studio/blob/main/references/audit.md">Verify features against your build</a>
+    <a href="https://github.com/barkhode/aso-studio/blob/main/references/research.md">Research search terms by market</a>
+    <a href="https://github.com/barkhode/aso-studio/blob/main/references/creative.md">Design screenshots, headers and search art</a>
+    <a href="https://github.com/barkhode/aso-studio/blob/main/references/video.md">Capture and edit a preview</a>
+    <a href="https://github.com/barkhode/aso-studio/blob/main/references/measure.md">Measure a listing change</a>
+    <a href="https://github.com/barkhode/aso-studio/blob/main/references/api.md">Connect the local API</a>
+  </section>
 </main>
-<footer class="wrap"><a href="https://github.com/barkhode">Built by <b>barKHODE</b></a><a href="https://github.com/barkhode/aso-studio">View source ↗</a></footer>
-<dialog id="movie" aria-label="Repdeck app preview">
-  <div class="toolbar"><strong>Repdeck</strong><button id="close" autofocus>Close ×</button></div>
-  <video controls playsinline muted preload="none" id="playback" aria-label="Silent demo of setting a timer, working through timed intervals and reviewing the week"></video>
-  <p>Sample app · Silent web preview</p>
+
+<footer class="wrap spread"><a href="https://github.com/barkhode">Built by <b>barKHODE</b></a><a href="https://github.com/barkhode/aso-studio">View source ↗</a></footer>
+
+<dialog id="gallery" aria-labelledby="gallery-title">
+  <div class="spread"><h2 id="gallery-title">Repdeck / Compare the campaigns</h2><button data-close autofocus>Close ×</button></div>
+  <div class="gallery">
+    <a target="_blank" rel="noopener" href="media/race.jpg">01 · Race day ↗<img src="media/race.jpg" loading="lazy" width="904" height="1282" alt="Repdeck in Race day"></a>
+    <a target="_blank" rel="noopener" href="media/studio.jpg">02 · Studio ↗<img src="media/studio.jpg" loading="lazy" width="904" height="1282" alt="Repdeck in Studio"></a>
+    <a target="_blank" rel="noopener" href="media/track.jpg">03 · Trackside ↗<img src="media/track.jpg" loading="lazy" width="904" height="1282" alt="Repdeck in Trackside"></a>
+  </div>
 </dialog>
-<script>
-const el = id => document.getElementById(id)
-const movie = el("movie"), player = el("playback")
-el("open").onclick = () => {
-  movie.showModal()
-  player.currentTime = 0
-  player.play().catch(() => {})
-}
-el("close").onclick = () => movie.close()
-movie.onclose = () => player.pause()
-function update() {
-  const name = el("name").value, sub = el("sub").value, keys = el("terms").value
-  el("shown-name").textContent = name || "App name"
-  el("shown-sub").textContent = sub || "Subtitle"
-  const counts = [["nc", [...name].length, 30], ["sc", [...sub].length, 30], ["kc", new TextEncoder().encode(keys).length, 100]]
-  let warnings = []
-  for (const [id, count, limit] of counts) {
-    const bad = count > limit || (id === "nc" && count < 2)
-    el(id).textContent = count+" / "+limit+(id==="kc" ? " bytes" : "")
-    el(id).classList.toggle("warn", bad)
-    if (bad) warnings.push(id === "nc" ? "Use 2–30 characters for the name." : id === "sc" ? "Shorten the subtitle." : "Trim the keyword list.")
-  }
-  if (/,\s|\s,/.test(keys)) warnings.push("Remove spaces next to commas.")
-  el("message").textContent = warnings.join(" ") || "The example checks field lengths and comma spacing."
-}
-document.querySelectorAll(".lab input,.lab textarea").forEach(field => field.oninput = update)
-update()
-const cmd = el("cmd"), copyButton = el("copy")
-const prefix = cmd.textContent.split("\n").slice(0,3).join("\n")
-const tips = {
-  claude:el("next").textContent,
-  codex:"In your app directory, start Codex and type $aso-studio.",
-  cli:"Choose a command from the help output. Use init to create a private working folder."
-}
-let reset
-document.querySelectorAll("[data-target]").forEach(btn => btn.onclick = () => {
-  document.querySelectorAll("[data-target]").forEach(other => other.setAttribute("aria-pressed",String(other===btn)))
-  const target = btn.dataset.target
-  cmd.textContent = prefix+"\npython3 ASO-Studio.py "+(target==="cli" ? "--help" : "install --target "+target)
-  el("next").textContent = tips[target]
-  copyButton.textContent = "Copy"
-})
-copyButton.onclick = async () => {
-  try {
-    await navigator.clipboard.writeText(cmd.textContent)
-    copyButton.textContent = "Copied"
-  } catch {
-    const range = document.createRange()
-    range.selectNodeContents(cmd)
-    const selection = getSelection()
-    selection.removeAllRanges()
-    selection.addRange(range)
-    copyButton.textContent = "Selected"
-  }
-  clearTimeout(reset)
-  reset = setTimeout(() => copyButton.textContent="Copy",2000)
-}
-</script>
+
+<dialog id="movie" aria-label="Repdeck app preview">
+  <div class="spread"><strong>Repdeck</strong><button data-close autofocus>Close ×</button></div>
+  <video controls playsinline muted preload="none" id="playback" aria-label="Silent demo of setting a timer, working through timed intervals and reviewing the week"></video>
+  <p id="video-note">Sample app · Silent web preview</p>
+</dialog>
 </body>
 </html>
